@@ -1,0 +1,6 @@
+{
+  "name": "Maccaferri República Dominicana — Catálogo Técnico y Capacitación",
+  "description": "Plataforma interactiva de presentación técnica, capacitación en geosintéticos, gaviones, control de erosión y cotización para ingeniería civil en República Dominicana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

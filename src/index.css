@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   VARIABLES DE TEMA — MACCAFERRI REPÚBLICA DOMINICANA
+   Cambia estos tokens para ajustar fácilmente la paleta corporativa/material.
+   ========================================================================== */
+:root {
+  --bg-canvas: #f4f5f6;         /* Gris piedra claro (60%) */
+  --bg-surface: #ffffff;        /* Superficie técnica limpia (30%) */
+  --bg-surface-alt: #ebedf0;    /* Superficie secundaria sutil */
+  --border-hairline: #d5d9e0;   /* Línea de plano técnico */
+  --text-primary: #141a21;      /* Acero carbón */
+  --text-secondary: #4a5565;    /* Gris pizarra técnico */
+  --text-muted: #667085;
+  --accent-primary: #d95f18;    /* Naranja seguridad ingeniería (10%) */
+  --accent-primary-hover: #b84d10;
+  --accent-green: #1f5e3b;      /* Verde bioingeniería / Terramesh */
+  --accent-hydraulic: #0f4c81;  /* Azul hidráulico cauces */
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-canvas: #0f141a;         /* Basalto oscuro (60%) */
+  --bg-surface: #171f27;        /* Acero estructural oscuro (30%) */
+  --bg-surface-alt: #1f2933;    /* Panel secundario */
+  --border-hairline: #2b3744;   /* Trazo técnico oscuro */
+  --text-primary: #f1f5f9;      /* Blanco técnico legible */
+  --text-secondary: #b6c2cf;    /* Gris acero claro */
+  --text-muted: #8b9bb0;
+  --accent-primary: #f07427;    /* Naranja seguridad alta visibilidad (10%) */
+  --accent-primary-hover: #ff863b;
+  --accent-green: #38a169;      /* Verde bioingeniería adaptado a oscuro */
+  --accent-hydraulic: #3b82f6;  /* Azul hidráulico legible en oscuro */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Utilidades de animación sutil y accesibilidad */
+@keyframes meshDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0);
+  }
+}
+
+.animate-mesh-subtle {
+  animation: meshDrift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mesh-subtle {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
